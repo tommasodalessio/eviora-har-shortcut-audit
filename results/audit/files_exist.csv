@@ -1,0 +1,9 @@
+level,modality,listed,missing_on_disk,example_missing
+untrimmed,FV,2109,0,[]
+untrimmed,OV,2109,0,[]
+untrimmed,PTZ,1951,0,[]
+untrimmed,IMU,1954,0,[]
+trimmed,FV,3935,0,[]
+trimmed,OV,3935,0,[]
+trimmed,PTZ,3723,0,[]
+trimmed,IMU,3705,0,[]

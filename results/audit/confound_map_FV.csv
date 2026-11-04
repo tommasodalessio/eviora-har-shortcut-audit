@@ -1,0 +1,12 @@
+label,Healthy adult fall cohort,Older adult ADL cohort
+fallbackward,160,0
+fallforward,170,0
+fallsideward,150,0
+lay,482,341
+laysit,0,321
+sit,0,657
+sitlay,0,330
+sitstand,0,314
+stand,12,335
+standsit,0,323
+walk,0,340

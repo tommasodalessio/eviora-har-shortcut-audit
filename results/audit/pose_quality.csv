@@ -1,0 +1,7 @@
+view,cohort,mp_na_share,yolo_frame_coverage
+FV,Healthy adult fall cohort,0.206,0.997
+FV,Older adult ADL cohort,0.077,0.996
+OV,Healthy adult fall cohort,0.548,0.883
+OV,Older adult ADL cohort,0.451,0.974
+PTZ,Healthy adult fall cohort,0.169,0.983
+PTZ,Older adult ADL cohort,0.074,0.993
