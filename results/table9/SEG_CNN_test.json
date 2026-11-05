@@ -1,0 +1,23 @@
+{
+  "test_loss": 0.2178384218124913,
+  "final_epochs": 22,
+  "training_seconds": 3890.392764510587,
+  "total_parameters": 27147,
+  "trainable_parameters": 27147,
+  "checkpoint_size_mb": 0.11254119873046875,
+  "estimated_fp32_weight_size_mb": 0.10355758666992188,
+  "window_accuracy": 0.9403153153153153,
+  "window_macro_precision": 0.9118415193726601,
+  "window_macro_recall": 0.8912144455877583,
+  "window_macro_f1": 0.9002042769698284,
+  "window_weighted_precision": 0.9417346498314669,
+  "window_weighted_recall": 0.9403153153153153,
+  "window_weighted_f1": 0.9405585310622753,
+  "group_accuracy": 0.9773049645390071,
+  "group_macro_precision": 0.9816333623517809,
+  "group_macro_recall": 0.976040363929611,
+  "group_macro_f1": 0.9785304003559674,
+  "group_weighted_precision": 0.9776174516837639,
+  "group_weighted_recall": 0.9773049645390071,
+  "group_weighted_f1": 0.9771699720094794
+}
