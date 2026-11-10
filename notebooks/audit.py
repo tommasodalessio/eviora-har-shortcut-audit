@@ -3,7 +3,7 @@
 # Checks the released data against the paper (Wibowo et al., Data in Brief 69, 2026, 113285)
 # before any modelling. Run from the repo root:
 #
-# EVIORA_ROOT=~/data/eviora/extracted python3 notebooks/initial_audit.py
+# EVIORA_ROOT=~/eviora-har/data/extracted python3 notebooks/initial_audit.py
 #
 # Every table is also saved as CSV in results/audit/.
 #
@@ -37,7 +37,7 @@ import pandas as pd
 
 # ROOT is the data folder: taken from the EVIORA_ROOT environment variable, or the
 # default location if the variable is not set.
-ROOT = Path(os.environ.get("EVIORA_ROOT", "~/data/eviora/extracted")).expanduser()
+ROOT = Path(os.environ.get("EVIORA_ROOT", "~/eviora-har/data/extracted")).expanduser()
 OUT = Path("results/audit")  # every table of this script is written here
 OUT.mkdir(parents=True, exist_ok=True)
 # wider terminal output, so the concatenated ours/paper/diff tables stay on one line

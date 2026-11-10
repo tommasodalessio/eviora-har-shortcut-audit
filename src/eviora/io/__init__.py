@@ -18,7 +18,7 @@ OLDER = "Older adult ADL cohort"
 
 
 def data_root(root=None) -> Path:
-    root = Path(root or os.environ.get("EVIORA_ROOT", "~/data/eviora/extracted")).expanduser()
+    root = Path(root or os.environ.get("EVIORA_ROOT", "~/eviora-har/data/extracted")).expanduser()
     if not (root / "Participant-data.csv").exists():
         raise FileNotFoundError(f"{root} has no Participant-data.csv; set EVIORA_ROOT to the 'extracted' folder")
     return root
