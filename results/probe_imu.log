@@ -1,0 +1,52 @@
+nohup: ignoring input
+segments: 3705 | dropped (non-finite): 0
+
+--- P1: cohort from `lay` only (stats features) ---
+{'probe': 'P1_lay_cohort', 'model': 'logreg', 'n_segments': 712, 'n_subjects': 104, 'pos_rate': 0.559, 'auc': 0.969, 'bal_acc': 0.919, 'subject_auc': 0.992, 'perm_auc_mean': 0.482, 'perm_auc_95': 0.548}
+{'probe': 'P1_lay_cohort', 'model': 'rf', 'n_segments': 712, 'n_subjects': 104, 'pos_rate': 0.559, 'auc': 0.969, 'bal_acc': 0.918, 'subject_auc': 1.0, 'perm_auc_mean': 0.446, 'perm_auc_95': 0.521}
+
+--- P1b: cohort from `lay` only, saturation features (sanity: should be ~chance, lay does not clip) ---
+{'probe': 'P1b_lay_cohort_sat', 'model': 'logreg', 'n_segments': 712, 'n_subjects': 104, 'pos_rate': 0.559, 'auc': 0.645, 'bal_acc': 0.574, 'subject_auc': 0.669}
+
+--- SAT: fall vs non-fall from saturation features only ---
+{'probe': 'SAT_fall_from_clipping', 'model': 'logreg', 'n_segments': 3705, 'n_subjects': 104, 'pos_rate': 0.107, 'auc': 0.985, 'bal_acc': 0.924, 'subject_auc': nan}
+{'probe': 'SAT_fall_from_clipping', 'model': 'rf', 'n_segments': 3705, 'n_subjects': 104, 'pos_rate': 0.107, 'auc': 0.98, 'bal_acc': 0.925, 'subject_auc': nan}
+
+--- REF: fall vs non-fall from full stats features ---
+{'probe': 'REF_fall_full', 'model': 'logreg', 'n_segments': 3705, 'n_subjects': 104, 'pos_rate': 0.107, 'auc': 1.0, 'bal_acc': 1.0, 'subject_auc': nan}
+{'probe': 'REF_fall_full', 'model': 'rf', 'n_segments': 3705, 'n_subjects': 104, 'pos_rate': 0.107, 'auc': 1.0, 'bal_acc': 0.997, 'subject_auc': nan}
+
+--- P1 ablations: is the cohort fingerprint just posture/orientation or movement amount? ---
+{'probe': 'P1_lay_no_orientation', 'model': 'logreg', 'n_segments': 712, 'n_subjects': 104, 'pos_rate': 0.559, 'auc': 0.86, 'bal_acc': 0.824, 'subject_auc': 0.93, 'perm_auc_mean': 0.491, 'perm_auc_95': 0.537}
+{'probe': 'P1_lay_no_orientation', 'model': 'rf', 'n_segments': 712, 'n_subjects': 104, 'pos_rate': 0.559, 'auc': 0.937, 'bal_acc': 0.848, 'subject_auc': 0.984, 'perm_auc_mean': 0.468, 'perm_auc_95': 0.54}
+{'probe': 'P1_lay_gyro_only', 'model': 'logreg', 'n_segments': 712, 'n_subjects': 104, 'pos_rate': 0.559, 'auc': 0.851, 'bal_acc': 0.782, 'subject_auc': 0.942, 'perm_auc_mean': 0.493, 'perm_auc_95': 0.567}
+{'probe': 'P1_lay_gyro_only', 'model': 'rf', 'n_segments': 712, 'n_subjects': 104, 'pos_rate': 0.559, 'auc': 0.904, 'bal_acc': 0.818, 'subject_auc': 0.969, 'perm_auc_mean': 0.467, 'perm_auc_95': 0.538}
+{'probe': 'P1_lay_still_half_no_orientation', 'model': 'logreg', 'n_segments': 356, 'n_subjects': 88, 'pos_rate': 0.559, 'auc': 0.959, 'bal_acc': 0.901, 'subject_auc': 0.968, 'perm_auc_mean': 0.477, 'perm_auc_95': 0.558}
+{'probe': 'P1_lay_still_half_no_orientation', 'model': 'rf', 'n_segments': 356, 'n_subjects': 88, 'pos_rate': 0.559, 'auc': 0.972, 'bal_acc': 0.908, 'subject_auc': 0.989, 'perm_auc_mean': 0.461, 'perm_auc_95': 0.565}
+
+--- SAT split: clipping artefact vs impact magnitude ---
+{'probe': 'SAT_clip_only', 'model': 'logreg', 'n_segments': 3705, 'n_subjects': 104, 'pos_rate': 0.107, 'auc': 0.587, 'bal_acc': 0.606, 'subject_auc': nan}
+{'probe': 'SAT_clip_only', 'model': 'rf', 'n_segments': 3705, 'n_subjects': 104, 'pos_rate': 0.107, 'auc': 0.587, 'bal_acc': 0.606, 'subject_auc': nan}
+{'probe': 'SAT_max_acc_only', 'model': 'logreg', 'n_segments': 3705, 'n_subjects': 104, 'pos_rate': 0.107, 'auc': 0.985, 'bal_acc': 0.924, 'subject_auc': nan}
+{'probe': 'SAT_max_acc_only', 'model': 'rf', 'n_segments': 3705, 'n_subjects': 104, 'pos_rate': 0.107, 'auc': 0.979, 'bal_acc': 0.925, 'subject_auc': nan}
+
+                            probe  model  n_segments  n_subjects  pos_rate   auc  bal_acc  subject_auc  perm_auc_mean  perm_auc_95
+                   P1_lay_cohort logreg         712         104     0.559 0.969    0.919        0.992          0.482        0.548
+                   P1_lay_cohort     rf         712         104     0.559 0.969    0.918        1.000          0.446        0.521
+              P1b_lay_cohort_sat logreg         712         104     0.559 0.645    0.574        0.669            NaN          NaN
+          SAT_fall_from_clipping logreg        3705         104     0.107 0.985    0.924          NaN            NaN          NaN
+          SAT_fall_from_clipping     rf        3705         104     0.107 0.980    0.925          NaN            NaN          NaN
+                   REF_fall_full logreg        3705         104     0.107 1.000    1.000          NaN            NaN          NaN
+                   REF_fall_full     rf        3705         104     0.107 1.000    0.997          NaN            NaN          NaN
+           P1_lay_no_orientation logreg         712         104     0.559 0.860    0.824        0.930          0.491        0.537
+           P1_lay_no_orientation     rf         712         104     0.559 0.937    0.848        0.984          0.468        0.540
+                P1_lay_gyro_only logreg         712         104     0.559 0.851    0.782        0.942          0.493        0.567
+                P1_lay_gyro_only     rf         712         104     0.559 0.904    0.818        0.969          0.467        0.538
+P1_lay_still_half_no_orientation logreg         356          88     0.559 0.959    0.901        0.968          0.477        0.558
+P1_lay_still_half_no_orientation     rf         356          88     0.559 0.972    0.908        0.989          0.461        0.565
+                   SAT_clip_only logreg        3705         104     0.107 0.587    0.606          NaN            NaN          NaN
+                   SAT_clip_only     rf        3705         104     0.107 0.587    0.606          NaN            NaN          NaN
+                SAT_max_acc_only logreg        3705         104     0.107 0.985    0.924          NaN            NaN          NaN
+                SAT_max_acc_only     rf        3705         104     0.107 0.979    0.925          NaN            NaN          NaN
+
+saved results/probes/probe_imu.csv
