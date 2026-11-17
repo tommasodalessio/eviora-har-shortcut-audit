@@ -11,6 +11,7 @@ Chance level for P1 is estimated by shuffling cohort labels at the SUBJECT level
 
     cd ~/eviora-har/eviora-shortcuts && PYTHONPATH=src python3 scripts/probe_imu.py
 """
+import os
 from pathlib import Path
 
 import numpy as np
@@ -23,9 +24,10 @@ from sklearn.preprocessing import StandardScaler
 
 from eviora.eval.splits import attach
 from eviora.io import load_metadata
+from eviora.probes.cv import OOF
 from eviora.probes.features import segment_features
 
-N_PERM, SEED = 20, 0
+N_PERM, SEED = int(os.environ.get("EVIORA_N_PERM", 20)), 0  # EVIORA_N_PERM=0 skips the null
 OUT = Path("results/probes")
 OUT.mkdir(parents=True, exist_ok=True)
 
@@ -74,6 +76,7 @@ def scores(y, p, groups):
 
 
 rows = []
+oof = OOF("imu")
 
 
 def run(name, mask, X, target, model_names=("logreg", "rf"), perm=False):
@@ -81,9 +84,11 @@ def run(name, mask, X, target, model_names=("logreg", "rf"), perm=False):
     Xm, y = X[m], meta.loc[m, target].to_numpy().astype(int)
     fold, subj = meta.loc[m, "fold"].to_numpy(), meta.loc[m, "subject_id"].to_numpy()
     for mn in model_names:
+        p = cv(Xm, y, fold, mn)
+        oof.add(name, mn, np.flatnonzero(m), subj, y, p)
         r = {"probe": name, "model": mn, "n_segments": int(m.sum()), "n_subjects": len(set(subj)),
-             "pos_rate": round(y.mean(), 3), **scores(y, cv(Xm, y, fold, mn), subj)}
-        if perm:  # chance level: shuffle the label across SUBJECTS, keep folds
+             "pos_rate": round(y.mean(), 3), **scores(y, p, subj)}
+        if perm and N_PERM:  # chance level: shuffle the label across SUBJECTS, keep folds
             rng = np.random.default_rng(SEED)
             lab = pd.Series(y, index=subj).groupby(level=0).first()
             aucs = []
@@ -132,5 +137,6 @@ run("SAT_max_acc_only", everything, X_sat[:, [2]], "is_fall")
 
 res = pd.DataFrame(rows)
 res.to_csv(OUT / "probe_imu.csv", index=False)
+oof.save()
 print("\n", res.round(3).to_string(index=False))
 print("\nsaved", OUT / "probe_imu.csv")

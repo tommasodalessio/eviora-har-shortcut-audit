@@ -1,4 +1,3 @@
-nohup: ignoring input
 segments: 3705 | dropped (non-finite): 0
 
 --- P1: cohort from `lay` only (stats features) ---
@@ -29,6 +28,7 @@ segments: 3705 | dropped (non-finite): 0
 {'probe': 'SAT_clip_only', 'model': 'rf', 'n_segments': 3705, 'n_subjects': 104, 'pos_rate': 0.107, 'auc': 0.587, 'bal_acc': 0.606, 'subject_auc': nan}
 {'probe': 'SAT_max_acc_only', 'model': 'logreg', 'n_segments': 3705, 'n_subjects': 104, 'pos_rate': 0.107, 'auc': 0.985, 'bal_acc': 0.924, 'subject_auc': nan}
 {'probe': 'SAT_max_acc_only', 'model': 'rf', 'n_segments': 3705, 'n_subjects': 104, 'pos_rate': 0.107, 'auc': 0.979, 'bal_acc': 0.925, 'subject_auc': nan}
+saved out-of-fold predictions: results/probes/oof/imu.csv.gz
 
                             probe  model  n_segments  n_subjects  pos_rate   auc  bal_acc  subject_auc  perm_auc_mean  perm_auc_95
                    P1_lay_cohort logreg         712         104     0.559 0.969    0.919        0.992          0.482        0.548

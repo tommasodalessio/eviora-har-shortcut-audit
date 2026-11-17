@@ -1,4 +1,3 @@
-nohup: ignoring input
 recordings: 1024 | usable: 1024 | falls: 395
 
 --- is the first second quiet? (mean acc std, g) ---
@@ -31,6 +30,7 @@ P2_binmatched_no_orientation logreg: AUC 0.878 ± 0.014 over 10 seeds | mean n p
 P2_binmatched_no_orientation rf: AUC 0.918 ± 0.010 over 10 seeds | mean n per class 248 | subjects 102 | null95 (seed 0) 0.533
 P2_binmatched_motion_only logreg: AUC 0.457 ± 0.016 over 10 seeds | mean n per class 248 | subjects 102 | null95 (seed 0) 0.556
 P2_binmatched_motion_only rf: AUC 0.513 ± 0.014 over 10 seeds | mean n per class 248 | subjects 102 | null95 (seed 0) 0.512
+saved out-of-fold predictions: results/probes/oof/p2_preonset.csv.gz
 
                             probe  model  n_recordings  n_subjects  pos_rate   auc  bal_acc  subject_auc  perm_auc_mean  perm_auc_95  auc_sd  n_seeds
                           P2_all logreg        1024.0       104.0     0.386 0.957    0.902        0.998          0.489        0.561     NaN      NaN

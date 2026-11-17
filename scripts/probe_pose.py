@@ -29,7 +29,7 @@ from joblib import Parallel, delayed
 
 from eviora.eval.splits import attach
 from eviora.io import load_metadata, pose_path
-from eviora.probes.cv import cv_predict, scores, subject_permutation
+from eviora.probes.cv import OOF, cv_predict, scores, subject_permutation
 from eviora.probes.pose import (body_features, confidence_features, missingness_features, parse_keypoints)
 
 FPS = 60  # videos are recorded at 60 fps (audit)
@@ -114,6 +114,7 @@ def features(view):
 
 
 rows = []
+oof = OOF("pose")
 
 
 def run(view, name, meta, X, mask, target, models=("logreg", "rf"), perm=False):
@@ -126,8 +127,10 @@ def run(view, name, meta, X, mask, target, models=("logreg", "rf"), perm=False):
     fold, subj = meta.loc[m, "fold"].to_numpy(), meta.loc[m, "subject_id"].to_numpy()
     print(f"  {name}: {target}=1 / 0 segments = {int(y.sum())} / {int((y == 0).sum())}", flush=True)
     for mn in models:
+        p = cv_predict(Xm, y, fold, mn)
+        oof.add(name, mn, np.flatnonzero(m), subj, y, p, view=view)
         r = {"view": view, "probe": name, "model": mn, "n_features": Xm.shape[1], "n_segments": int(m.sum()),
-             "n_subjects": len(set(subj)), "pos_rate": round(y.mean(), 3), **scores(y, cv_predict(Xm, y, fold, mn), subj)}
+             "n_subjects": len(set(subj)), "pos_rate": round(y.mean(), 3), **scores(y, p, subj)}
         if perm:
             r["perm_auc_mean"], r["perm_auc_95"] = subject_permutation(Xm, y, fold, subj, mn, args.n_perm)
         rows.append(r)
@@ -177,5 +180,6 @@ for view in args.views:
 
 res = pd.DataFrame(rows)
 res.to_csv(OUT / "probe_pose.csv", index=False)
+oof.save()
 print("\n", res.round(3).to_string(index=False))
 print("\nsaved", OUT / "probe_pose.csv")

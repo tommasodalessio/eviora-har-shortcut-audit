@@ -1,0 +1,133 @@
+imu               P1_lay_cohort                            logreg AUC 0.969 [0.952, 0.983]
+imu               P1_lay_cohort                            rf     AUC 0.969 [0.951, 0.983]
+imu               P1b_lay_cohort_sat                       logreg AUC 0.645 [0.577, 0.711]
+imu               SAT_fall_from_clipping                   logreg AUC 0.985 [0.980, 0.989]
+imu               SAT_fall_from_clipping                   rf     AUC 0.980 [0.971, 0.988]
+imu               REF_fall_full                            logreg AUC 1.000 [1.000, 1.000]
+imu               REF_fall_full                            rf     AUC 1.000 [1.000, 1.000]
+imu               P1_lay_no_orientation                    logreg AUC 0.860 [0.806, 0.909]
+imu               P1_lay_no_orientation                    rf     AUC 0.937 [0.905, 0.964]
+imu               P1_lay_gyro_only                         logreg AUC 0.851 [0.800, 0.897]
+imu               P1_lay_gyro_only                         rf     AUC 0.904 [0.864, 0.940]
+imu               P1_lay_still_half_no_orientation         logreg AUC 0.959 [0.932, 0.981]
+imu               P1_lay_still_half_no_orientation         rf     AUC 0.972 [0.953, 0.988]
+imu               SAT_clip_only                            logreg AUC 0.587 [0.489, 0.684]
+imu               SAT_clip_only                            rf     AUC 0.587 [0.489, 0.684]
+imu               SAT_max_acc_only                         logreg AUC 0.985 [0.979, 0.989]
+imu               SAT_max_acc_only                         rf     AUC 0.979 [0.970, 0.987]
+p2_preonset       P2_all                                   logreg AUC 0.957 [0.936, 0.974]
+p2_preonset       P2_all                                   rf     AUC 0.964 [0.948, 0.977]
+p2_preonset       P2_no_orientation                        logreg AUC 0.906 [0.867, 0.940]
+p2_preonset       P2_no_orientation                        rf     AUC 0.943 [0.923, 0.962]
+p2_preonset       P2_gyro_only                             logreg AUC 0.898 [0.869, 0.925]
+p2_preonset       P2_gyro_only                             rf     AUC 0.932 [0.912, 0.951]
+p2_preonset       P2_quiet_half_no_orientation             logreg AUC 0.942 [0.919, 0.963]
+p2_preonset       P2_quiet_half_no_orientation             rf     AUC 0.950 [0.929, 0.969]
+p2_preonset       P2_motion_only                           logreg AUC 0.652 [0.569, 0.732]
+p2_preonset       P2_motion_only                           rf     AUC 0.703 [0.653, 0.749]
+p2_preonset       P2_motion_matched_no_orientation         logreg AUC 0.866 [0.808, 0.916]
+p2_preonset       P2_motion_matched_no_orientation         rf     AUC 0.887 [0.844, 0.923]
+p2_preonset       P2_motion_matched_motion_only            logreg AUC 0.672 [0.601, 0.735]
+p2_preonset       P2_motion_matched_motion_only            rf     AUC 0.637 [0.581, 0.690]
+p2_preonset       P2_binmatched_no_orientation             logreg AUC 0.873 [0.823, 0.921]
+p2_preonset       P2_binmatched_no_orientation             rf     AUC 0.920 [0.884, 0.951]
+p2_preonset       P2_binmatched_motion_only                logreg AUC 0.470 [0.394, 0.543]
+p2_preonset       P2_binmatched_motion_only                rf     AUC 0.515 [0.469, 0.563]
+pose         FV   P1_lay_body                              logreg AUC 0.961 [0.940, 0.979]
+pose         FV   P1_lay_body                              rf     AUC 0.972 [0.959, 0.984]
+pose         FV   P1_lay_shape                             logreg AUC 0.964 [0.946, 0.981]
+pose         FV   P1_lay_shape                             rf     AUC 0.972 [0.958, 0.984]
+pose         FV   P1_lay_motion                            logreg AUC 0.753 [0.715, 0.786]
+pose         FV   P1_lay_motion                            rf     AUC 0.787 [0.746, 0.828]
+pose         FV   P1_lay_body_complete_frames              logreg AUC 0.964 [0.946, 0.981]
+pose         FV   P1_lay_body_complete_frames              rf     AUC 0.974 [0.961, 0.985]
+pose         FV   P1_lay_context                           logreg AUC 0.983 [0.964, 0.996]
+pose         FV   P1_lay_context                           rf     AUC 0.987 [0.962, 1.000]
+pose         FV   M_Mediapipe_mask_lay_cohort              logreg AUC 0.763 [0.716, 0.808]
+pose         FV   M_Mediapipe_mask_lay_cohort              rf     AUC 0.846 [0.813, 0.876]
+pose         FV   M_Mediapipe_mask_all_cohort              logreg AUC 0.866 [0.848, 0.884]
+pose         FV   M_Mediapipe_mask_all_cohort              rf     AUC 0.918 [0.904, 0.931]
+pose         FV   M_Mediapipe_mask_all_fall                logreg AUC 0.861 [0.839, 0.884]
+pose         FV   M_Mediapipe_mask_all_fall                rf     AUC 0.957 [0.945, 0.967]
+pose         FV   M_Yolo_mask_lay_cohort                   logreg AUC 0.500 [0.500, 0.500]
+pose         FV   M_Yolo_mask_lay_cohort                   rf     AUC 0.517 [0.387, 0.639]
+pose         FV   M_Yolo_mask_all_cohort                   logreg AUC 0.500 [0.500, 0.500]
+pose         FV   M_Yolo_mask_all_cohort                   rf     AUC 0.502 [0.372, 0.623]
+pose         FV   M_Yolo_mask_all_fall                     logreg AUC 0.500 [0.500, 0.500]
+pose         FV   M_Yolo_mask_all_fall                     rf     AUC 0.485 [0.386, 0.592]
+pose         FV   M_Yolo_coverage_lay_cohort               logreg AUC 0.466 [0.355, 0.582]
+pose         FV   M_Yolo_coverage_all_fall                 logreg AUC 0.538 [0.445, 0.634]
+pose         FV   Q_Yolo_conf_lay_cohort                   logreg AUC 0.901 [0.873, 0.926]
+pose         FV   Q_Yolo_conf_lay_cohort                   rf     AUC 0.909 [0.884, 0.932]
+pose         FV   Q_Yolo_conf_all_fall                     logreg AUC 0.959 [0.947, 0.970]
+pose         FV   Q_Yolo_conf_all_fall                     rf     AUC 0.985 [0.978, 0.990]
+pose         PTZ  P1_lay_body                              logreg AUC 0.974 [0.961, 0.986]
+pose         PTZ  P1_lay_body                              rf     AUC 0.974 [0.960, 0.986]
+pose         PTZ  P1_lay_shape                             logreg AUC 0.967 [0.952, 0.980]
+pose         PTZ  P1_lay_shape                             rf     AUC 0.971 [0.958, 0.984]
+pose         PTZ  P1_lay_motion                            logreg AUC 0.771 [0.723, 0.817]
+pose         PTZ  P1_lay_motion                            rf     AUC 0.788 [0.739, 0.833]
+pose         PTZ  P1_lay_body_complete_frames              logreg AUC 0.970 [0.957, 0.982]
+pose         PTZ  P1_lay_body_complete_frames              rf     AUC 0.971 [0.957, 0.984]
+pose         PTZ  P1_lay_context                           logreg AUC 0.944 [0.919, 0.966]
+pose         PTZ  P1_lay_context                           rf     AUC 0.959 [0.935, 0.977]
+pose         PTZ  M_Mediapipe_mask_lay_cohort              logreg AUC 0.740 [0.693, 0.785]
+pose         PTZ  M_Mediapipe_mask_lay_cohort              rf     AUC 0.843 [0.812, 0.874]
+pose         PTZ  M_Mediapipe_mask_all_cohort              logreg AUC 0.869 [0.852, 0.886]
+pose         PTZ  M_Mediapipe_mask_all_cohort              rf     AUC 0.926 [0.915, 0.937]
+pose         PTZ  M_Mediapipe_mask_all_fall                logreg AUC 0.883 [0.864, 0.901]
+pose         PTZ  M_Mediapipe_mask_all_fall                rf     AUC 0.960 [0.945, 0.971]
+pose         PTZ  M_Yolo_mask_lay_cohort                   logreg AUC 0.500 [0.500, 0.500]
+pose         PTZ  M_Yolo_mask_lay_cohort                   rf     AUC 0.490 [0.371, 0.612]
+pose         PTZ  M_Yolo_mask_all_cohort                   logreg AUC 0.500 [0.500, 0.500]
+pose         PTZ  M_Yolo_mask_all_cohort                   rf     AUC 0.498 [0.386, 0.619]
+pose         PTZ  M_Yolo_mask_all_fall                     logreg AUC 0.500 [0.500, 0.500]
+pose         PTZ  M_Yolo_mask_all_fall                     rf     AUC 0.494 [0.389, 0.597]
+pose         PTZ  M_Yolo_coverage_lay_cohort               logreg AUC 0.464 [0.360, 0.570]
+pose         PTZ  M_Yolo_coverage_all_fall                 logreg AUC 0.581 [0.492, 0.670]
+pose         PTZ  Q_Yolo_conf_lay_cohort                   logreg AUC 0.900 [0.872, 0.926]
+pose         PTZ  Q_Yolo_conf_lay_cohort                   rf     AUC 0.877 [0.847, 0.906]
+pose         PTZ  Q_Yolo_conf_all_fall                     logreg AUC 0.966 [0.958, 0.974]
+pose         PTZ  Q_Yolo_conf_all_fall                     rf     AUC 0.988 [0.984, 0.992]
+# Statistics
+
+Subject-level bootstrap, B = 2000, 95% percentile intervals. p = one-sided Wald p for AUC > 0.5 (subject-bootstrap SE),
+Holm-corrected within each family. 'CI > null' = lower bound above the 95th percentile of the subject
+permutation null.
+
+## Leakage: SEG vs SUBJ (5-fold CV, exact one-sided Mann-Whitney; folds are different partitions)
+
+| Model | Metric | SEG mean ± sd | SUBJ mean ± sd | Diff | p | p Holm | External SEG / SUBJ |
+|---|---|---|---|---|---|---|---|
+| CNN | window_accuracy | 0.9536 ± 0.0054 | 0.9359 ± 0.0122 | +0.0177 | 0.0278 | 0.0833 | 0.9403 / 0.9444 |
+| CNN | window_macro_f1 | 0.9135 ± 0.0085 | 0.8836 ± 0.0215 | +0.0299 | 0.0278 | 0.0833 | 0.9002 / 0.9024 |
+| LSTM | window_accuracy | 0.9514 ± 0.0076 | 0.9319 ± 0.0155 | +0.0195 | 0.0476 | 0.0833 | 0.9454 / 0.9397 |
+| LSTM | window_macro_f1 | 0.9055 ± 0.0145 | 0.8718 ± 0.0196 | +0.0337 | 0.0159 | 0.0635 | 0.8985 / 0.8875 |
+
+## Probes: imu
+
+| View | Probe | Model | n (subj) | AUC [95% CI] | Subject AUC [95% CI] | null 95th | CI > null | p Holm |
+|---|---|---|---|---|---|---|---|---|
+| - | P1_lay_cohort | logreg | 712 (104) | 0.969 [0.952, 0.983] | 0.992 [0.971, 1.000] | 0.548 | yes | <1e-16 |
+| - | P1_lay_cohort | rf | 712 (104) | 0.969 [0.951, 0.983] | 1.000 [1.000, 1.000] | 0.521 | yes | <1e-16 |
+| - | P1b_lay_cohort_sat | logreg | 712 (104) | 0.645 [0.577, 0.711] | 0.669 [0.561, 0.775] | - | - | 0.00025 |
+| - | SAT_fall_from_clipping | logreg | 3705 (104) | 0.985 [0.980, 0.989] | - | - | - | <1e-16 |
+| - | SAT_fall_from_clipping | rf | 3705 (104) | 0.980 [0.971, 0.988] | - | - | - | <1e-16 |
+| - | REF_fall_full | logreg | 3705 (104) | 1.000 [1.000, 1.000] | - | - | - | <1e-16 |
+| - | REF_fall_full | rf | 3705 (104) | 1.000 [1.000, 1.000] | - | - | - | <1e-16 |
+| - | P1_lay_no_orientation | logreg | 712 (104) | 0.860 [0.806, 0.909] | 0.930 [0.873, 0.978] | 0.537 | yes | <1e-16 |
+| - | P1_lay_no_orientation | rf | 712 (104) | 0.937 [0.905, 0.964] | 0.984 [0.962, 0.999] | 0.540 | yes | <1e-16 |
+| - | P1_lay_gyro_only | logreg | 712 (104) | 0.851 [0.800, 0.897] | 0.942 [0.895, 0.980] | 0.567 | yes | <1e-16 |
+| - | P1_lay_gyro_only | rf | 712 (104) | 0.904 [0.864, 0.940] | 0.969 [0.937, 0.992] | 0.538 | yes | <1e-16 |
+| - | P1_lay_still_half_no_orientation | logreg | 356 (88) | 0.959 [0.932, 0.981] | 0.968 [0.928, 0.995] | 0.558 | yes | <1e-16 |
+| - | P1_lay_still_half_no_orientation | rf | 356 (88) | 0.972 [0.953, 0.988] | 0.989 [0.969, 1.000] | 0.565 | yes | <1e-16 |
+| - | SAT_clip_only | logreg | 3705 (104) | 0.587 [0.489, 0.684] | - | - | - | 0.81 |
+| - | SAT_clip_only | rf | 3705 (104) | 0.587 [0.489, 0.684] | - | - | - | 0.81 |
+| - | SAT_max_acc_only | logreg | 3705 (104) | 0.985 [0.979, 0.989] | - | - | - | <1e-16 |
+| - | SAT_max_acc_only | rf | 3705 (104) | 0.979 [0.970, 0.987] | - | - | - | <1e-16 |
+
+## Probes: p2_preonset
+
+| View | Probe | Model | n (subj) | AUC [95% CI] | Subject AUC [95% CI] | null 95th | CI > null | p Holm |
+
+saved results/stats

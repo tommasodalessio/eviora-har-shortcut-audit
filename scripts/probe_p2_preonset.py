@@ -12,6 +12,7 @@ Chance: labels shuffled across subjects (N_PERM times), same folds.
 
     cd ~/eviora-har/eviora-shortcuts && PYTHONPATH=src python3 scripts/probe_p2_preonset.py
 """
+import os
 from pathlib import Path
 
 import numpy as np
@@ -24,10 +25,11 @@ from sklearn.preprocessing import StandardScaler
 
 from eviora.eval.splits import attach
 from eviora.io import load_imu, load_metadata
+from eviora.probes.cv import OOF
 from eviora.probes.features import imu_stats
 
 WIN = 60  # 1 s at 60 Hz
-N_PERM, SEED = 20, 0
+N_PERM, SEED = int(os.environ.get("EVIORA_N_PERM", 20)), 0  # EVIORA_N_PERM=0 skips the null
 OUT = Path("results/probes")
 OUT.mkdir(parents=True, exist_ok=True)
 
@@ -114,11 +116,15 @@ def guard(name, mask):
     return True
 
 
-def probe(name, mask, feat, mn, n_perm=N_PERM):
+oof = OOF("p2_preonset")
+
+
+def probe(name, mask, feat, mn, n_perm=N_PERM, seed=0):
     Xm, y = X[mask][:, feat], y_all[mask]
     fold, subj = meta.loc[mask, "fold"].to_numpy(), meta.loc[mask, "subject_id"].to_numpy()
     lab = pd.Series(y, index=subj).groupby(level=0).first()
     p = cv(Xm, y, fold, mn)
+    oof.add(name, mn, np.flatnonzero(mask), subj, y, p, seed=seed)
     g = pd.DataFrame({"y": y, "p": p, "s": subj}).groupby("s").mean()
     rng = np.random.default_rng(SEED)
     perm = []
@@ -173,7 +179,7 @@ for seed in range(N_SEEDS):
         if not guard(f"{name} seed {seed}", bm):
             continue
         for mn in ("logreg", "rf"):
-            bin_rows.setdefault((name, mn), []).append(probe(name, bm, feat, mn, N_PERM if seed == 0 else 0))
+            bin_rows.setdefault((name, mn), []).append(probe(name, bm, feat, mn, N_PERM if seed == 0 else 0, seed=seed))
 for (name, mn), rs in bin_rows.items():
     d = pd.DataFrame(rs)
     r = {"probe": name, "model": mn, "n_recordings": float(d["n_recordings"].mean()),
@@ -189,6 +195,7 @@ for (name, mn), rs in bin_rows.items():
 
 res = pd.DataFrame(rows)
 res.to_csv(OUT / "probe_p2_preonset.csv", index=False)
+oof.save()
 chk.groupby("activity").median().to_csv(OUT / "p2_quietness_check.csv")
 print("\n", res.round(3).to_string(index=False))
 
