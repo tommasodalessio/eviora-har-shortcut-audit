@@ -115,6 +115,32 @@ YOLO frame coverage (frames with a detection ÷ expected frames) is 0.88–0.997
 - **Consequence:** the pattern of missing keypoints alone can predict the cohort, and therefore the label. We add a missingness-only probe whose features are the NaN mask only.
 - We prefer YOLO keypoints for pose models. OV is the weakest view.
 
+- **Pose probes (script `scripts/probe_pose.py`, features in `src/eviora/probes/pose.py`).** Views FV and PTZ, subject 5-fold CV, chance by subject-level label shuffling.
+  - *P1-pose*: cohort from `lay` only, YOLO keypoints. Feature blocks are kept apart: `body` (shape + motion, position and scale removed), `context` (position/size in pixels = camera set-up), and `body_complete_frames`.
+  - *Why the complete-frames control*: missing keypoints change the bbox, the centroid and the number of frames averaged, so `body` can read the mask indirectly. On synthetic data with random coordinates and only a missingness gap, `body` reached AUC ≈ 0.78. The control uses only frames where every keypoint is present, with a fixed budget of 15 frames (and 15 consecutive pairs for motion) per segment.
+  - *M (missingness only)*: features are only the mask (per-keypoint missing fraction, frames with any/all missing, longest run, switches), plus YOLO coverage. Targets: cohort on `lay`, cohort on all segments, fall vs non-fall. MediaPipe (NaN) and YOLO ((0, 0) or NaN).
+  - *Q*: YOLO confidence only (quality, not missingness).
+  - The CSV layout is detected from the header; check it with `--inspect` before the full run.
+
+- **Pose probe results (2026-11-17, `results/probes/probe_pose.csv`).** AUC logreg / RF, subject CV; chance (subject shuffle) 0.44–0.49, 95th pct ≤ 0.57.
+
+  | Probe (cohort from `lay` unless noted) | FV | PTZ |
+  |---|---|---|
+  | P1 body (YOLO shape + motion, position/scale removed) | 0.96 / 0.97 | 0.97 / 0.97 |
+  | P1 shape only | 0.96 / 0.97 | 0.97 / 0.97 |
+  | P1 motion only | 0.75 / 0.79 | 0.77 / 0.79 |
+  | P1 context (5 feats: person size/position in px) | 0.98 / 0.99 | 0.94 / 0.96 |
+  | M MediaPipe NaN mask, `lay` | 0.76 / 0.85 | 0.74 / 0.84 |
+  | M MediaPipe NaN mask, cohort on all segments | 0.87 / 0.92 | 0.87 / 0.93 |
+  | M MediaPipe NaN mask, fall vs non-fall | 0.86 / 0.96 | 0.88 / 0.96 |
+  | M YOLO mask / coverage | 0.50 (YOLO never leaves a keypoint empty) | 0.50 |
+  | Q YOLO confidence, `lay` | 0.90 / 0.91 | 0.90 / 0.88 |
+  | Q YOLO confidence, fall vs non-fall | 0.96 / 0.99 | 0.97 / 0.99 |
+
+  - YOLO always outputs all 17 keypoints, so its "missingness" lives in the confidence (Q), not in the mask; the complete-frames control is therefore identical to `body` for YOLO.
+  - On `lay` the overall MediaPipe missing share is the same in both cohorts (FV 0.22 vs 0.24), yet the per-keypoint pattern gives AUC 0.85: WHICH joints are lost differs (bed/mattress occlusion), not how many.
+  - The 2D normalised shape still contains the camera viewpoint (lab camera vs home camera), so P1-pose measures cohort + set-up, not the body alone. The context probe shows the set-up alone (5 numbers) is enough. Motion only (0.75–0.79) is the closest to a "person" signal and is well above chance.
+
 ---
 
 ## 7. Evaluation protocol of the paper's Table 9

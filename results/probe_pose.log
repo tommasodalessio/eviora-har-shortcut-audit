@@ -1,0 +1,199 @@
+nohup: ignoring input
+[FV] reading keypoints of 3935 segments with 32 workers ...
+[FV] Yolo: 3935/3935 files found; layouts: {"named K=17 conf=yes frame_col='frame_idx'": 3935}
+[FV] Mediapipe: 3935/3935 files found; layouts: {"named K=33 conf=no frame_col='frame'": 3935}
+
+===== FV: 3935 segments, lay young/older = 482/341 =====
+  Mediapipe missingness (mean):
+              missing_share  frames_any_missing  frames_no_person
+lay   young                                                     
+False False          0.055               0.260             0.019
+      True           0.147               0.624             0.025
+True  False          0.224               0.818             0.109
+      True           0.235               0.789             0.100
+  Yolo missingness (mean):
+              missing_share  frames_any_missing  frames_no_person
+lay   young                                                     
+False False            0.0                 0.0               0.0
+      True             0.0                 0.0               0.0
+True  False            0.0                 0.0               0.0
+      True             0.0                 0.0               0.0
+  YOLO coverage (rows / expected frames) by young: {False: 0.998, True: 0.994}
+
+--- [FV] P1-pose: cohort from `lay` only, YOLO keypoints ---
+  P1_lay_body: young=1 / 0 segments = 481 / 341
+   {'probe': 'P1_lay_body', 'model': 'logreg', 'n_features': 92, 'n_segments': 822, 'n_subjects': 104, 'pos_rate': 0.585, 'auc': 0.961, 'bal_acc': 0.922, 'subject_auc': 0.991, 'perm_auc_mean': 0.478, 'perm_auc_95': 0.561}
+   {'probe': 'P1_lay_body', 'model': 'rf', 'n_features': 92, 'n_segments': 822, 'n_subjects': 104, 'pos_rate': 0.585, 'auc': 0.972, 'bal_acc': 0.922, 'subject_auc': 1.0, 'perm_auc_mean': 0.44, 'perm_auc_95': 0.512}
+  P1_lay_shape: young=1 / 0 segments = 481 / 341
+   {'probe': 'P1_lay_shape', 'model': 'logreg', 'n_features': 72, 'n_segments': 822, 'n_subjects': 104, 'pos_rate': 0.585, 'auc': 0.964, 'bal_acc': 0.927, 'subject_auc': 0.991}
+   {'probe': 'P1_lay_shape', 'model': 'rf', 'n_features': 72, 'n_segments': 822, 'n_subjects': 104, 'pos_rate': 0.585, 'auc': 0.972, 'bal_acc': 0.923, 'subject_auc': 1.0}
+  P1_lay_motion: young=1 / 0 segments = 481 / 341
+   {'probe': 'P1_lay_motion', 'model': 'logreg', 'n_features': 20, 'n_segments': 822, 'n_subjects': 104, 'pos_rate': 0.585, 'auc': 0.753, 'bal_acc': 0.7, 'subject_auc': 0.959}
+   {'probe': 'P1_lay_motion', 'model': 'rf', 'n_features': 20, 'n_segments': 822, 'n_subjects': 104, 'pos_rate': 0.585, 'auc': 0.787, 'bal_acc': 0.706, 'subject_auc': 0.924}
+  P1_lay_body_complete_frames: young=1 / 0 segments = 481 / 341
+   {'probe': 'P1_lay_body_complete_frames', 'model': 'logreg', 'n_features': 92, 'n_segments': 822, 'n_subjects': 104, 'pos_rate': 0.585, 'auc': 0.964, 'bal_acc': 0.925, 'subject_auc': 0.992, 'perm_auc_mean': 0.477, 'perm_auc_95': 0.544}
+   {'probe': 'P1_lay_body_complete_frames', 'model': 'rf', 'n_features': 92, 'n_segments': 822, 'n_subjects': 104, 'pos_rate': 0.585, 'auc': 0.974, 'bal_acc': 0.925, 'subject_auc': 0.999, 'perm_auc_mean': 0.438, 'perm_auc_95': 0.515}
+  P1_lay_context: young=1 / 0 segments = 481 / 341
+   {'probe': 'P1_lay_context', 'model': 'logreg', 'n_features': 5, 'n_segments': 822, 'n_subjects': 104, 'pos_rate': 0.585, 'auc': 0.983, 'bal_acc': 0.964, 'subject_auc': 0.988, 'perm_auc_mean': 0.474, 'perm_auc_95': 0.549}
+   {'probe': 'P1_lay_context', 'model': 'rf', 'n_features': 5, 'n_segments': 822, 'n_subjects': 104, 'pos_rate': 0.585, 'auc': 0.987, 'bal_acc': 0.969, 'subject_auc': 0.986, 'perm_auc_mean': 0.478, 'perm_auc_95': 0.563}
+
+--- [FV] M: missingness mask only ---
+  M_Mediapipe_mask_lay_cohort: young=1 / 0 segments = 482 / 341
+   {'probe': 'M_Mediapipe_mask_lay_cohort', 'model': 'logreg', 'n_features': 38, 'n_segments': 823, 'n_subjects': 104, 'pos_rate': 0.586, 'auc': 0.763, 'bal_acc': 0.684, 'subject_auc': 0.926, 'perm_auc_mean': 0.492, 'perm_auc_95': 0.538}
+   {'probe': 'M_Mediapipe_mask_lay_cohort', 'model': 'rf', 'n_features': 38, 'n_segments': 823, 'n_subjects': 104, 'pos_rate': 0.586, 'auc': 0.846, 'bal_acc': 0.75, 'subject_auc': 0.976, 'perm_auc_mean': 0.473, 'perm_auc_95': 0.562}
+  M_Mediapipe_mask_all_cohort: young=1 / 0 segments = 974 / 2961
+   {'probe': 'M_Mediapipe_mask_all_cohort', 'model': 'logreg', 'n_features': 38, 'n_segments': 3935, 'n_subjects': 104, 'pos_rate': 0.248, 'auc': 0.866, 'bal_acc': 0.783, 'subject_auc': 1.0, 'perm_auc_mean': 0.482, 'perm_auc_95': 0.514}
+   {'probe': 'M_Mediapipe_mask_all_cohort', 'model': 'rf', 'n_features': 38, 'n_segments': 3935, 'n_subjects': 104, 'pos_rate': 0.248, 'auc': 0.918, 'bal_acc': 0.845, 'subject_auc': 1.0, 'perm_auc_mean': 0.477, 'perm_auc_95': 0.506}
+  M_Mediapipe_mask_all_fall: is_fall=1 / 0 segments = 480 / 3455
+   {'probe': 'M_Mediapipe_mask_all_fall', 'model': 'logreg', 'n_features': 38, 'n_segments': 3935, 'n_subjects': 104, 'pos_rate': 0.122, 'auc': 0.861, 'bal_acc': 0.801, 'subject_auc': nan}
+   {'probe': 'M_Mediapipe_mask_all_fall', 'model': 'rf', 'n_features': 38, 'n_segments': 3935, 'n_subjects': 104, 'pos_rate': 0.122, 'auc': 0.957, 'bal_acc': 0.862, 'subject_auc': nan}
+  M_Yolo_mask_lay_cohort: young=1 / 0 segments = 482 / 341
+   {'probe': 'M_Yolo_mask_lay_cohort', 'model': 'logreg', 'n_features': 22, 'n_segments': 823, 'n_subjects': 104, 'pos_rate': 0.586, 'auc': 0.5, 'bal_acc': 0.5, 'subject_auc': 0.5, 'perm_auc_mean': 0.5, 'perm_auc_95': 0.5}
+   {'probe': 'M_Yolo_mask_lay_cohort', 'model': 'rf', 'n_features': 22, 'n_segments': 823, 'n_subjects': 104, 'pos_rate': 0.586, 'auc': 0.517, 'bal_acc': 0.5, 'subject_auc': 0.497, 'perm_auc_mean': 0.527, 'perm_auc_95': 0.617}
+  M_Yolo_mask_all_cohort: young=1 / 0 segments = 974 / 2961
+   {'probe': 'M_Yolo_mask_all_cohort', 'model': 'logreg', 'n_features': 22, 'n_segments': 3935, 'n_subjects': 104, 'pos_rate': 0.248, 'auc': 0.5, 'bal_acc': 0.5, 'subject_auc': 0.5, 'perm_auc_mean': 0.5, 'perm_auc_95': 0.5}
+   {'probe': 'M_Yolo_mask_all_cohort', 'model': 'rf', 'n_features': 22, 'n_segments': 3935, 'n_subjects': 104, 'pos_rate': 0.248, 'auc': 0.502, 'bal_acc': 0.5, 'subject_auc': 0.479, 'perm_auc_mean': 0.512, 'perm_auc_95': 0.625}
+  M_Yolo_mask_all_fall: is_fall=1 / 0 segments = 480 / 3455
+   {'probe': 'M_Yolo_mask_all_fall', 'model': 'logreg', 'n_features': 22, 'n_segments': 3935, 'n_subjects': 104, 'pos_rate': 0.122, 'auc': 0.5, 'bal_acc': 0.5, 'subject_auc': nan}
+   {'probe': 'M_Yolo_mask_all_fall', 'model': 'rf', 'n_features': 22, 'n_segments': 3935, 'n_subjects': 104, 'pos_rate': 0.122, 'auc': 0.485, 'bal_acc': 0.489, 'subject_auc': nan}
+  M_Yolo_coverage_lay_cohort: young=1 / 0 segments = 482 / 341
+   {'probe': 'M_Yolo_coverage_lay_cohort', 'model': 'logreg', 'n_features': 1, 'n_segments': 823, 'n_subjects': 104, 'pos_rate': 0.586, 'auc': 0.469, 'bal_acc': 0.482, 'subject_auc': 0.402}
+  M_Yolo_coverage_all_fall: is_fall=1 / 0 segments = 480 / 3455
+   {'probe': 'M_Yolo_coverage_all_fall', 'model': 'logreg', 'n_features': 1, 'n_segments': 3935, 'n_subjects': 104, 'pos_rate': 0.122, 'auc': 0.508, 'bal_acc': 0.56, 'subject_auc': nan}
+
+--- [FV] Q: YOLO confidence only ---
+  Q_Yolo_conf_lay_cohort: young=1 / 0 segments = 481 / 341
+   {'probe': 'Q_Yolo_conf_lay_cohort', 'model': 'logreg', 'n_features': 34, 'n_segments': 822, 'n_subjects': 104, 'pos_rate': 0.585, 'auc': 0.901, 'bal_acc': 0.851, 'subject_auc': 0.997, 'perm_auc_mean': 0.479, 'perm_auc_95': 0.543}
+   {'probe': 'Q_Yolo_conf_lay_cohort', 'model': 'rf', 'n_features': 34, 'n_segments': 822, 'n_subjects': 104, 'pos_rate': 0.585, 'auc': 0.909, 'bal_acc': 0.828, 'subject_auc': 0.986, 'perm_auc_mean': 0.451, 'perm_auc_95': 0.542}
+  Q_Yolo_conf_all_fall: is_fall=1 / 0 segments = 480 / 3454
+   {'probe': 'Q_Yolo_conf_all_fall', 'model': 'logreg', 'n_features': 34, 'n_segments': 3934, 'n_subjects': 104, 'pos_rate': 0.122, 'auc': 0.959, 'bal_acc': 0.902, 'subject_auc': nan}
+   {'probe': 'Q_Yolo_conf_all_fall', 'model': 'rf', 'n_features': 34, 'n_segments': 3934, 'n_subjects': 104, 'pos_rate': 0.122, 'auc': 0.985, 'bal_acc': 0.903, 'subject_auc': nan}
+[PTZ] reading keypoints of 3723 segments with 32 workers ...
+[PTZ] Yolo: 3723/3723 files found; layouts: {"named K=17 conf=yes frame_col='frame_idx'": 3723}
+[PTZ] Mediapipe: 3722/3723 files found; layouts: {"named K=33 conf=no frame_col='frame'": 3722}
+
+===== PTZ: 3723 segments, lay young/older = 398/318 =====
+  Mediapipe missingness (mean):
+              missing_share  frames_any_missing  frames_no_person
+lay   young                                                     
+False False          0.052               0.280             0.012
+      True           0.151               0.664             0.019
+True  False          0.191               0.774             0.082
+      True           0.199               0.785             0.051
+  Yolo missingness (mean):
+              missing_share  frames_any_missing  frames_no_person
+lay   young                                                     
+False False            0.0                 0.0               0.0
+      True             0.0                 0.0               0.0
+True  False            0.0                 0.0               0.0
+      True             0.0                 0.0               0.0
+  YOLO coverage (rows / expected frames) by young: {False: 0.997, True: 0.988}
+
+--- [PTZ] P1-pose: cohort from `lay` only, YOLO keypoints ---
+  P1_lay_body: young=1 / 0 segments = 398 / 318
+   {'probe': 'P1_lay_body', 'model': 'logreg', 'n_features': 92, 'n_segments': 716, 'n_subjects': 104, 'pos_rate': 0.556, 'auc': 0.974, 'bal_acc': 0.92, 'subject_auc': 1.0, 'perm_auc_mean': 0.49, 'perm_auc_95': 0.55}
+   {'probe': 'P1_lay_body', 'model': 'rf', 'n_features': 92, 'n_segments': 716, 'n_subjects': 104, 'pos_rate': 0.556, 'auc': 0.974, 'bal_acc': 0.916, 'subject_auc': 1.0, 'perm_auc_mean': 0.449, 'perm_auc_95': 0.528}
+  P1_lay_shape: young=1 / 0 segments = 398 / 318
+   {'probe': 'P1_lay_shape', 'model': 'logreg', 'n_features': 72, 'n_segments': 716, 'n_subjects': 104, 'pos_rate': 0.556, 'auc': 0.967, 'bal_acc': 0.913, 'subject_auc': 1.0}
+   {'probe': 'P1_lay_shape', 'model': 'rf', 'n_features': 72, 'n_segments': 716, 'n_subjects': 104, 'pos_rate': 0.556, 'auc': 0.971, 'bal_acc': 0.898, 'subject_auc': 1.0}
+  P1_lay_motion: young=1 / 0 segments = 398 / 318
+   {'probe': 'P1_lay_motion', 'model': 'logreg', 'n_features': 20, 'n_segments': 716, 'n_subjects': 104, 'pos_rate': 0.556, 'auc': 0.771, 'bal_acc': 0.722, 'subject_auc': 0.943}
+   {'probe': 'P1_lay_motion', 'model': 'rf', 'n_features': 20, 'n_segments': 716, 'n_subjects': 104, 'pos_rate': 0.556, 'auc': 0.788, 'bal_acc': 0.727, 'subject_auc': 0.908}
+  P1_lay_body_complete_frames: young=1 / 0 segments = 398 / 318
+   {'probe': 'P1_lay_body_complete_frames', 'model': 'logreg', 'n_features': 92, 'n_segments': 716, 'n_subjects': 104, 'pos_rate': 0.556, 'auc': 0.97, 'bal_acc': 0.914, 'subject_auc': 1.0, 'perm_auc_mean': 0.489, 'perm_auc_95': 0.543}
+   {'probe': 'P1_lay_body_complete_frames', 'model': 'rf', 'n_features': 92, 'n_segments': 716, 'n_subjects': 104, 'pos_rate': 0.556, 'auc': 0.971, 'bal_acc': 0.915, 'subject_auc': 1.0, 'perm_auc_mean': 0.45, 'perm_auc_95': 0.521}
+  P1_lay_context: young=1 / 0 segments = 398 / 318
+   {'probe': 'P1_lay_context', 'model': 'logreg', 'n_features': 5, 'n_segments': 716, 'n_subjects': 104, 'pos_rate': 0.556, 'auc': 0.944, 'bal_acc': 0.869, 'subject_auc': 0.983, 'perm_auc_mean': 0.493, 'perm_auc_95': 0.56}
+   {'probe': 'P1_lay_context', 'model': 'rf', 'n_features': 5, 'n_segments': 716, 'n_subjects': 104, 'pos_rate': 0.556, 'auc': 0.959, 'bal_acc': 0.902, 'subject_auc': 0.997, 'perm_auc_mean': 0.473, 'perm_auc_95': 0.565}
+
+--- [PTZ] M: missingness mask only ---
+  M_Mediapipe_mask_lay_cohort: young=1 / 0 segments = 397 / 318
+   {'probe': 'M_Mediapipe_mask_lay_cohort', 'model': 'logreg', 'n_features': 38, 'n_segments': 715, 'n_subjects': 104, 'pos_rate': 0.555, 'auc': 0.74, 'bal_acc': 0.668, 'subject_auc': 0.934, 'perm_auc_mean': 0.493, 'perm_auc_95': 0.57}
+   {'probe': 'M_Mediapipe_mask_lay_cohort', 'model': 'rf', 'n_features': 38, 'n_segments': 715, 'n_subjects': 104, 'pos_rate': 0.555, 'auc': 0.843, 'bal_acc': 0.766, 'subject_auc': 0.981, 'perm_auc_mean': 0.481, 'perm_auc_95': 0.549}
+  M_Mediapipe_mask_all_cohort: young=1 / 0 segments = 792 / 2930
+   {'probe': 'M_Mediapipe_mask_all_cohort', 'model': 'logreg', 'n_features': 38, 'n_segments': 3722, 'n_subjects': 104, 'pos_rate': 0.213, 'auc': 0.869, 'bal_acc': 0.769, 'subject_auc': 1.0, 'perm_auc_mean': 0.484, 'perm_auc_95': 0.514}
+   {'probe': 'M_Mediapipe_mask_all_cohort', 'model': 'rf', 'n_features': 38, 'n_segments': 3722, 'n_subjects': 104, 'pos_rate': 0.213, 'auc': 0.926, 'bal_acc': 0.829, 'subject_auc': 1.0, 'perm_auc_mean': 0.476, 'perm_auc_95': 0.507}
+  M_Mediapipe_mask_all_fall: is_fall=1 / 0 segments = 395 / 3327
+   {'probe': 'M_Mediapipe_mask_all_fall', 'model': 'logreg', 'n_features': 38, 'n_segments': 3722, 'n_subjects': 104, 'pos_rate': 0.106, 'auc': 0.883, 'bal_acc': 0.802, 'subject_auc': nan}
+   {'probe': 'M_Mediapipe_mask_all_fall', 'model': 'rf', 'n_features': 38, 'n_segments': 3722, 'n_subjects': 104, 'pos_rate': 0.106, 'auc': 0.96, 'bal_acc': 0.855, 'subject_auc': nan}
+  M_Yolo_mask_lay_cohort: young=1 / 0 segments = 398 / 318
+   {'probe': 'M_Yolo_mask_lay_cohort', 'model': 'logreg', 'n_features': 22, 'n_segments': 716, 'n_subjects': 104, 'pos_rate': 0.556, 'auc': 0.5, 'bal_acc': 0.5, 'subject_auc': 0.5, 'perm_auc_mean': 0.5, 'perm_auc_95': 0.5}
+   {'probe': 'M_Yolo_mask_lay_cohort', 'model': 'rf', 'n_features': 22, 'n_segments': 716, 'n_subjects': 104, 'pos_rate': 0.556, 'auc': 0.49, 'bal_acc': 0.485, 'subject_auc': 0.488, 'perm_auc_mean': 0.505, 'perm_auc_95': 0.611}
+  M_Yolo_mask_all_cohort: young=1 / 0 segments = 793 / 2930
+   {'probe': 'M_Yolo_mask_all_cohort', 'model': 'logreg', 'n_features': 22, 'n_segments': 3723, 'n_subjects': 104, 'pos_rate': 0.213, 'auc': 0.5, 'bal_acc': 0.5, 'subject_auc': 0.5, 'perm_auc_mean': 0.5, 'perm_auc_95': 0.5}
+   {'probe': 'M_Yolo_mask_all_cohort', 'model': 'rf', 'n_features': 22, 'n_segments': 3723, 'n_subjects': 104, 'pos_rate': 0.213, 'auc': 0.498, 'bal_acc': 0.5, 'subject_auc': 0.503, 'perm_auc_mean': 0.513, 'perm_auc_95': 0.589}
+  M_Yolo_mask_all_fall: is_fall=1 / 0 segments = 395 / 3328
+   {'probe': 'M_Yolo_mask_all_fall', 'model': 'logreg', 'n_features': 22, 'n_segments': 3723, 'n_subjects': 104, 'pos_rate': 0.106, 'auc': 0.5, 'bal_acc': 0.5, 'subject_auc': nan}
+   {'probe': 'M_Yolo_mask_all_fall', 'model': 'rf', 'n_features': 22, 'n_segments': 3723, 'n_subjects': 104, 'pos_rate': 0.106, 'auc': 0.494, 'bal_acc': 0.503, 'subject_auc': nan}
+  M_Yolo_coverage_lay_cohort: young=1 / 0 segments = 398 / 318
+   {'probe': 'M_Yolo_coverage_lay_cohort', 'model': 'logreg', 'n_features': 1, 'n_segments': 716, 'n_subjects': 104, 'pos_rate': 0.556, 'auc': 0.465, 'bal_acc': 0.499, 'subject_auc': 0.404}
+  M_Yolo_coverage_all_fall: is_fall=1 / 0 segments = 395 / 3328
+   {'probe': 'M_Yolo_coverage_all_fall', 'model': 'logreg', 'n_features': 1, 'n_segments': 3723, 'n_subjects': 104, 'pos_rate': 0.106, 'auc': 0.547, 'bal_acc': 0.584, 'subject_auc': nan}
+
+--- [PTZ] Q: YOLO confidence only ---
+  Q_Yolo_conf_lay_cohort: young=1 / 0 segments = 398 / 318
+   {'probe': 'Q_Yolo_conf_lay_cohort', 'model': 'logreg', 'n_features': 34, 'n_segments': 716, 'n_subjects': 104, 'pos_rate': 0.556, 'auc': 0.9, 'bal_acc': 0.833, 'subject_auc': 0.991, 'perm_auc_mean': 0.493, 'perm_auc_95': 0.577}
+   {'probe': 'Q_Yolo_conf_lay_cohort', 'model': 'rf', 'n_features': 34, 'n_segments': 716, 'n_subjects': 104, 'pos_rate': 0.556, 'auc': 0.877, 'bal_acc': 0.798, 'subject_auc': 0.992, 'perm_auc_mean': 0.448, 'perm_auc_95': 0.534}
+  Q_Yolo_conf_all_fall: is_fall=1 / 0 segments = 395 / 3328
+   {'probe': 'Q_Yolo_conf_all_fall', 'model': 'logreg', 'n_features': 34, 'n_segments': 3723, 'n_subjects': 104, 'pos_rate': 0.106, 'auc': 0.966, 'bal_acc': 0.9, 'subject_auc': nan}
+   {'probe': 'Q_Yolo_conf_all_fall', 'model': 'rf', 'n_features': 34, 'n_segments': 3723, 'n_subjects': 104, 'pos_rate': 0.106, 'auc': 0.988, 'bal_acc': 0.901, 'subject_auc': nan}
+
+ view                       probe  model  n_features  n_segments  n_subjects  pos_rate   auc  bal_acc  subject_auc  perm_auc_mean  perm_auc_95
+  FV                 P1_lay_body logreg          92         822         104     0.585 0.961    0.922        0.991          0.478        0.561
+  FV                 P1_lay_body     rf          92         822         104     0.585 0.972    0.922        1.000          0.440        0.512
+  FV                P1_lay_shape logreg          72         822         104     0.585 0.964    0.927        0.991            NaN          NaN
+  FV                P1_lay_shape     rf          72         822         104     0.585 0.972    0.923        1.000            NaN          NaN
+  FV               P1_lay_motion logreg          20         822         104     0.585 0.753    0.700        0.959            NaN          NaN
+  FV               P1_lay_motion     rf          20         822         104     0.585 0.787    0.706        0.924            NaN          NaN
+  FV P1_lay_body_complete_frames logreg          92         822         104     0.585 0.964    0.925        0.992          0.477        0.544
+  FV P1_lay_body_complete_frames     rf          92         822         104     0.585 0.974    0.925        0.999          0.438        0.515
+  FV              P1_lay_context logreg           5         822         104     0.585 0.983    0.964        0.988          0.474        0.549
+  FV              P1_lay_context     rf           5         822         104     0.585 0.987    0.969        0.986          0.478        0.563
+  FV M_Mediapipe_mask_lay_cohort logreg          38         823         104     0.586 0.763    0.684        0.926          0.492        0.538
+  FV M_Mediapipe_mask_lay_cohort     rf          38         823         104     0.586 0.846    0.750        0.976          0.473        0.562
+  FV M_Mediapipe_mask_all_cohort logreg          38        3935         104     0.248 0.866    0.783        1.000          0.482        0.514
+  FV M_Mediapipe_mask_all_cohort     rf          38        3935         104     0.248 0.918    0.845        1.000          0.477        0.506
+  FV   M_Mediapipe_mask_all_fall logreg          38        3935         104     0.122 0.861    0.801          NaN            NaN          NaN
+  FV   M_Mediapipe_mask_all_fall     rf          38        3935         104     0.122 0.957    0.862          NaN            NaN          NaN
+  FV      M_Yolo_mask_lay_cohort logreg          22         823         104     0.586 0.500    0.500        0.500          0.500        0.500
+  FV      M_Yolo_mask_lay_cohort     rf          22         823         104     0.586 0.517    0.500        0.497          0.527        0.617
+  FV      M_Yolo_mask_all_cohort logreg          22        3935         104     0.248 0.500    0.500        0.500          0.500        0.500
+  FV      M_Yolo_mask_all_cohort     rf          22        3935         104     0.248 0.502    0.500        0.479          0.512        0.625
+  FV        M_Yolo_mask_all_fall logreg          22        3935         104     0.122 0.500    0.500          NaN            NaN          NaN
+  FV        M_Yolo_mask_all_fall     rf          22        3935         104     0.122 0.485    0.489          NaN            NaN          NaN
+  FV  M_Yolo_coverage_lay_cohort logreg           1         823         104     0.586 0.469    0.482        0.402            NaN          NaN
+  FV    M_Yolo_coverage_all_fall logreg           1        3935         104     0.122 0.508    0.560          NaN            NaN          NaN
+  FV      Q_Yolo_conf_lay_cohort logreg          34         822         104     0.585 0.901    0.851        0.997          0.479        0.543
+  FV      Q_Yolo_conf_lay_cohort     rf          34         822         104     0.585 0.909    0.828        0.986          0.451        0.542
+  FV        Q_Yolo_conf_all_fall logreg          34        3934         104     0.122 0.959    0.902          NaN            NaN          NaN
+  FV        Q_Yolo_conf_all_fall     rf          34        3934         104     0.122 0.985    0.903          NaN            NaN          NaN
+ PTZ                 P1_lay_body logreg          92         716         104     0.556 0.974    0.920        1.000          0.490        0.550
+ PTZ                 P1_lay_body     rf          92         716         104     0.556 0.974    0.916        1.000          0.449        0.528
+ PTZ                P1_lay_shape logreg          72         716         104     0.556 0.967    0.913        1.000            NaN          NaN
+ PTZ                P1_lay_shape     rf          72         716         104     0.556 0.971    0.898        1.000            NaN          NaN
+ PTZ               P1_lay_motion logreg          20         716         104     0.556 0.771    0.722        0.943            NaN          NaN
+ PTZ               P1_lay_motion     rf          20         716         104     0.556 0.788    0.727        0.908            NaN          NaN
+ PTZ P1_lay_body_complete_frames logreg          92         716         104     0.556 0.970    0.914        1.000          0.489        0.543
+ PTZ P1_lay_body_complete_frames     rf          92         716         104     0.556 0.971    0.915        1.000          0.450        0.521
+ PTZ              P1_lay_context logreg           5         716         104     0.556 0.944    0.869        0.983          0.493        0.560
+ PTZ              P1_lay_context     rf           5         716         104     0.556 0.959    0.902        0.997          0.473        0.565
+ PTZ M_Mediapipe_mask_lay_cohort logreg          38         715         104     0.555 0.740    0.668        0.934          0.493        0.570
+ PTZ M_Mediapipe_mask_lay_cohort     rf          38         715         104     0.555 0.843    0.766        0.981          0.481        0.549
+ PTZ M_Mediapipe_mask_all_cohort logreg          38        3722         104     0.213 0.869    0.769        1.000          0.484        0.514
+ PTZ M_Mediapipe_mask_all_cohort     rf          38        3722         104     0.213 0.926    0.829        1.000          0.476        0.507
+ PTZ   M_Mediapipe_mask_all_fall logreg          38        3722         104     0.106 0.883    0.802          NaN            NaN          NaN
+ PTZ   M_Mediapipe_mask_all_fall     rf          38        3722         104     0.106 0.960    0.855          NaN            NaN          NaN
+ PTZ      M_Yolo_mask_lay_cohort logreg          22         716         104     0.556 0.500    0.500        0.500          0.500        0.500
+ PTZ      M_Yolo_mask_lay_cohort     rf          22         716         104     0.556 0.490    0.485        0.488          0.505        0.611
+ PTZ      M_Yolo_mask_all_cohort logreg          22        3723         104     0.213 0.500    0.500        0.500          0.500        0.500
+ PTZ      M_Yolo_mask_all_cohort     rf          22        3723         104     0.213 0.498    0.500        0.503          0.513        0.589
+ PTZ        M_Yolo_mask_all_fall logreg          22        3723         104     0.106 0.500    0.500          NaN            NaN          NaN
+ PTZ        M_Yolo_mask_all_fall     rf          22        3723         104     0.106 0.494    0.503          NaN            NaN          NaN
+ PTZ  M_Yolo_coverage_lay_cohort logreg           1         716         104     0.556 0.465    0.499        0.404            NaN          NaN
+ PTZ    M_Yolo_coverage_all_fall logreg           1        3723         104     0.106 0.547    0.584          NaN            NaN          NaN
+ PTZ      Q_Yolo_conf_lay_cohort logreg          34         716         104     0.556 0.900    0.833        0.991          0.493        0.577
+ PTZ      Q_Yolo_conf_lay_cohort     rf          34         716         104     0.556 0.877    0.798        0.992          0.448        0.534
+ PTZ        Q_Yolo_conf_all_fall logreg          34        3723         104     0.106 0.966    0.900          NaN            NaN          NaN
+ PTZ        Q_Yolo_conf_all_fall     rf          34        3723         104     0.106 0.988    0.901          NaN            NaN          NaN
+
+saved results/probes/probe_pose.csv
