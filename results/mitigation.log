@@ -1,0 +1,26 @@
+device: cuda
+windows: 41897 from 3704 segments | lay windows 11774
+P2 recordings: 1024 (falls 395)
+lambda 0 seed 0 (409s): P1_emb_auc 0.890 | P2_emb_auc 0.969 | P2_model_score_auc 0.956 | win_acc 0.914 | win_macro_f1 0.856 | seg_acc 0.961 | seg_fall_auc 0.999 | adv_train_acc_lay 0.880
+lambda 0 seed 1 (261s): P1_emb_auc 0.874 | P2_emb_auc 0.972 | P2_model_score_auc 0.930 | win_acc 0.920 | win_macro_f1 0.860 | seg_acc 0.963 | seg_fall_auc 0.999 | adv_train_acc_lay 0.875
+lambda 0 seed 2 (397s): P1_emb_auc 0.903 | P2_emb_auc 0.967 | P2_model_score_auc 0.946 | win_acc 0.919 | win_macro_f1 0.860 | seg_acc 0.966 | seg_fall_auc 0.999 | adv_train_acc_lay 0.876
+lambda 0.3 seed 0 (414s): P1_emb_auc 0.777 | P2_emb_auc 0.966 | P2_model_score_auc 0.947 | win_acc 0.914 | win_macro_f1 0.857 | seg_acc 0.961 | seg_fall_auc 0.999 | adv_train_acc_lay 0.505
+lambda 0.3 seed 1 (416s): P1_emb_auc 0.879 | P2_emb_auc 0.970 | P2_model_score_auc 0.956 | win_acc 0.923 | win_macro_f1 0.865 | seg_acc 0.964 | seg_fall_auc 1.000 | adv_train_acc_lay 0.507
+lambda 0.3 seed 2 (337s): P1_emb_auc 0.791 | P2_emb_auc 0.962 | P2_model_score_auc 0.948 | win_acc 0.920 | win_macro_f1 0.863 | seg_acc 0.967 | seg_fall_auc 0.999 | adv_train_acc_lay 0.522
+lambda 1 seed 0 (282s): P1_emb_auc 0.842 | P2_emb_auc 0.972 | P2_model_score_auc 0.948 | win_acc 0.917 | win_macro_f1 0.858 | seg_acc 0.961 | seg_fall_auc 0.999 | adv_train_acc_lay 0.477
+lambda 1 seed 1 (461s): P1_emb_auc 0.846 | P2_emb_auc 0.966 | P2_model_score_auc 0.953 | win_acc 0.923 | win_macro_f1 0.869 | seg_acc 0.967 | seg_fall_auc 1.000 | adv_train_acc_lay 0.534
+lambda 1 seed 2 (450s): P1_emb_auc 0.850 | P2_emb_auc 0.963 | P2_model_score_auc 0.941 | win_acc 0.914 | win_macro_f1 0.855 | seg_acc 0.961 | seg_fall_auc 0.999 | adv_train_acc_lay 0.468
+lambda 3 seed 0 (453s): P1_emb_auc 0.872 | P2_emb_auc 0.967 | P2_model_score_auc 0.947 | win_acc 0.915 | win_macro_f1 0.854 | seg_acc 0.962 | seg_fall_auc 0.999 | adv_train_acc_lay 0.482
+lambda 3 seed 1 (364s): P1_emb_auc 0.885 | P2_emb_auc 0.959 | P2_model_score_auc 0.947 | win_acc 0.924 | win_macro_f1 0.867 | seg_acc 0.968 | seg_fall_auc 0.999 | adv_train_acc_lay 0.478
+lambda 3 seed 2 (314s): P1_emb_auc 0.851 | P2_emb_auc 0.959 | P2_model_score_auc 0.944 | win_acc 0.924 | win_macro_f1 0.866 | seg_acc 0.969 | seg_fall_auc 1.000 | adv_train_acc_lay 0.467
+saved out-of-fold predictions: results/probes/oof/mitigation.csv.gz
+
+        win_acc         win_macro_f1         seg_acc         seg_fall_auc         adv_train_acc_lay        
+          mean     std         mean     std    mean     std         mean     std              mean     std
+lambda                                                                                                    
+0.0     0.9180  0.0119       0.8586  0.0198  0.9632  0.0080       0.9993  0.0013            0.8770  0.0088
+0.3     0.9189  0.0135       0.8619  0.0226  0.9644  0.0100       0.9994  0.0010            0.5116  0.0403
+1.0     0.9179  0.0152       0.8608  0.0217  0.9632  0.0111       0.9994  0.0010            0.4929  0.0401
+3.0     0.9208  0.0153       0.8625  0.0232  0.9663  0.0115       0.9993  0.0014            0.4757  0.0411
+
+next: PYTHONPATH=src python3 scripts/stats_report.py   (adds the mitigation tables)

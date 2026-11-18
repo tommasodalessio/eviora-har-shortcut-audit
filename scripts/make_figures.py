@@ -330,8 +330,44 @@ def fig_missing_keypoints(view="FV"):
     save(fig, f"missing_keypoints_{view}")
 
 
+def fig_mitigation():
+    ci = pd.read_csv(R / "stats" / "probe_ci.csv", keep_default_na=False, na_values=[""])
+    ci = ci[ci["source"] == "mitigation"].copy()
+    ci["kind"] = ci["probe"].str.replace(r"_lambda[0-9.e-]+$", "", regex=True)
+    ci["lam"] = ci["probe"].str.extract(r"_lambda([0-9.e-]+)$")[0].astype(float)
+    fo = pd.read_csv(R / "mitigation" / "folds.csv")
+    lams = sorted(ci["lam"].unique())
+    x = np.arange(len(lams))
+    fig, axes = plt.subplots(1, 2, figsize=(6.6, 2.6))
+    ax = axes[0]
+    series = [("adv_train_acc_lay", "adversary, training (cohort acc.)", OLDER_C, "s"),
+              ("win_acc", "11-class window accuracy (test)", NEUTRAL, "D")]
+    for col, lab, c, mk in series:
+        g = fo.groupby("lambda")[col].agg(["mean", "std"]).reindex(lams)
+        ax.errorbar(x, g["mean"], yerr=g["std"], color=c, marker=mk, ms=4, lw=1.5, capsize=2, label=lab)
+    ax.set_ylim(0.4, 1.0)
+    ax.set_title("what the training sees", fontsize=8.5, loc="left")
+    ax = axes[1]
+    for kind, lab, c in [("P1_emb_lay", "P1: cohort from lay embedding", YOUNG_C),
+                         ("P2_emb_first_second", "P2: fall from first-second embedding", "#1baf7a")]:
+        d = ci[ci["kind"] == kind].set_index("lam").reindex(lams)
+        ax.errorbar(x, d["auc"], yerr=[d["auc"] - d["auc_lo"], d["auc_hi"] - d["auc"]], color=c, marker="o", ms=4,
+                    lw=1.5, capsize=2, label=lab)
+    ax.axhspan(0.4, 0.57, color=NULL_C, alpha=0.6, lw=0, zorder=0)
+    ax.set_ylim(0.4, 1.0)
+    ax.set_title("what a fresh probe on held-out subjects sees", fontsize=8.5, loc="left")
+    for ax, loc in zip(axes, ("center right", "lower left")):
+        ax.set_xticks(x, [f"{v:g}" for v in lams])
+        ax.set_xlabel("adversary weight λ")
+        ax.legend(fontsize=7, loc=loc)
+        ax.grid(axis="x", visible=False)
+    axes[0].set_ylabel("accuracy")
+    axes[1].set_ylabel("AUC (95% subject-bootstrap CI)")
+    save(fig, "mitigation")
+
+
 FIGS = {"confound_map": fig_confound_map, "leakage": fig_leakage, "probes_forest": fig_probes_forest,
-        "cameras": fig_cameras, "imu_examples": fig_imu_examples, "missing_keypoints": fig_missing_keypoints}
+        "cameras": fig_cameras, "imu_examples": fig_imu_examples, "missing_keypoints": fig_missing_keypoints, "mitigation": fig_mitigation}
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()

@@ -22,7 +22,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from eviora.eval.stats import bootstrap_auc, compare_folds, holm, p_above
+from eviora.eval.stats import bootstrap_auc, bootstrap_auc_diff, compare_folds, holm, p_above
 
 ap = argparse.ArgumentParser()
 ap.add_argument("--B", type=int, default=2000, help="bootstrap resamples")
@@ -35,7 +35,8 @@ pfmt = lambda p: "<1e-16" if p < 1e-16 else f"{p:.2g}"
 fmt = lambda a, lo, hi: f"{a:.3f} [{lo:.3f}, {hi:.3f}]" if np.isfinite(a) else "-"
 
 # ---------------------------------------------------------------- probes
-NULL_FILES = {"imu": "probe_imu.csv", "p2_preonset": "probe_p2_preonset.csv", "pose": "probe_pose.csv"}
+NULL_FILES = {"imu": "probe_imu.csv", "p2_preonset": "probe_p2_preonset.csv", "pose": "probe_pose.csv",
+              "mitigation": None}
 rows = []
 for src, null_file in NULL_FILES.items():
     f = R / "probes" / "oof" / f"{src}.csv.gz"
@@ -44,10 +45,14 @@ for src, null_file in NULL_FILES.items():
         continue
     oof = pd.read_csv(f, keep_default_na=False, na_values=[""])
     oof["view"] = oof["view"].fillna("").astype(str)
-    oof = oof[oof["seed"] == 0]
-    null = pd.read_csv(R / "probes" / null_file) if (R / "probes" / null_file).exists() else pd.DataFrame()
-    if "view" not in null.columns:
-        null["view"] = ""
+    if src == "mitigation":  # several training seeds: average the probe score of each row over seeds
+        oof = oof.groupby(["view", "probe", "model", "row", "subject_id", "y"], as_index=False, sort=False)["p"].mean()
+    else:
+        oof = oof[oof["seed"] == 0]
+    null = pd.read_csv(R / "probes" / null_file) if null_file and (R / "probes" / null_file).exists() else pd.DataFrame()
+    for c in ("view", "probe", "model"):
+        if c not in null.columns:
+            null[c] = ""
     null["view"] = null["view"].fillna("").astype(str)
     for (view, probe, model), d in oof.groupby(["view", "probe", "model"], sort=False):
         seg = bootstrap_auc(d["y"], d["p"], d["subject_id"], B=args.B)
@@ -111,6 +116,46 @@ if len(pr):
             lines.append(f"| {r['view'] or '-'} | {r['probe']} | {r['model']} | {r['n']} ({r['n_subjects']}) "
                          f"| {fmt(r['auc'], r['auc_lo'], r['auc_hi'])} | {fmt(r['subject_auc'], r['subject_auc_lo'], r['subject_auc_hi'])} "
                          f"| {nul} | {ok} | {pfmt(r['p_holm'])} |")
+        lines.append("")
+# ---------------------------------------------------------------- mitigation: before (lambda 0) vs after
+mf = R / "probes" / "oof" / "mitigation.csv.gz"
+if mf.exists():
+    mo = pd.read_csv(mf, keep_default_na=False, na_values=[""])
+    mo = mo.groupby(["probe", "row", "subject_id", "y"], as_index=False)["p"].mean()
+    mo["kind"] = mo["probe"].str.replace(r"_lambda[0-9.e-]+$", "", regex=True)
+    mo["lam"] = mo["probe"].str.extract(r"_lambda([0-9.e-]+)$")[0].astype(float)
+    diffs = []
+    for kind, d in mo.groupby("kind"):
+        base = d[d["lam"] == 0].set_index("row")
+        for lam in sorted(d["lam"].unique()):
+            if lam == 0 or base.empty:
+                continue
+            cur = d[d["lam"] == lam].set_index("row")
+            common = base.index.intersection(cur.index)
+            r = bootstrap_auc_diff(base.loc[common, "y"], cur.loc[common, "p"], base.loc[common, "p"],
+                                   base.loc[common, "subject_id"], B=args.B)
+            diffs.append({"probe": kind, "lambda": lam, "n": len(common), "diff_auc_vs_lambda0": r["diff"],
+                          "lo": r["lo"], "hi": r["hi"], "p": r["p_two_sided"]})
+    diffs = pd.DataFrame(diffs)
+    if len(diffs):
+        diffs["p_holm"] = holm(diffs["p"])
+        diffs.to_csv(OUT / "mitigation_paired.csv", index=False)
+    lines += ["## Mitigation (gradient reversal on lay): change in probe AUC vs lambda = 0", "",
+              "Paired subject bootstrap on the same segments/recordings; probe scores averaged over training seeds.", "",
+              "| Probe | lambda | n | Delta AUC [95% CI] | p Holm |", "|---|---|---|---|---|"]
+    for _, r in diffs.iterrows():
+        lines.append(f"| {r['probe']} | {r['lambda']:g} | {r['n']} | {r['diff_auc_vs_lambda0']:+.3f} "
+                     f"[{r['lo']:+.3f}, {r['hi']:+.3f}] | {pfmt(r['p_holm'])} |")
+    lines.append("")
+    ff = R / "mitigation" / "folds.csv"
+    if ff.exists():
+        fo = pd.read_csv(ff)
+        cols = ["win_acc", "win_macro_f1", "seg_acc", "seg_fall_auc", "adv_train_acc_lay"]
+        g = fo.groupby("lambda")[cols].agg(["mean", "std"])
+        lines += ["Task metrics (mean ± sd over folds x seeds):", "",
+                  "| lambda | " + " | ".join(cols) + " |", "|---" * (len(cols) + 1) + "|"]
+        for lam, r in g.iterrows():
+            lines.append(f"| {lam:g} | " + " | ".join(f"{r[(c, 'mean')]:.4f} ± {r[(c, 'std')]:.4f}" for c in cols) + " |")
         lines.append("")
 (OUT / "report.md").write_text("\n".join(lines))
 print("\n".join(lines[:40]))

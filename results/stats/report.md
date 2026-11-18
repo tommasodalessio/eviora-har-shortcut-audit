@@ -118,3 +118,45 @@ permutation null.
 | PTZ | Q_Yolo_conf_lay_cohort | rf | 716 (104) | 0.877 [0.847, 0.906] | 0.992 [0.978, 1.000] | 0.534 | yes | <1e-16 |
 | PTZ | Q_Yolo_conf_all_fall | logreg | 3723 (104) | 0.966 [0.958, 0.974] | - | - | - | <1e-16 |
 | PTZ | Q_Yolo_conf_all_fall | rf | 3723 (104) | 0.988 [0.984, 0.992] | - | - | - | <1e-16 |
+
+## Probes: mitigation
+
+| View | Probe | Model | n (subj) | AUC [95% CI] | Subject AUC [95% CI] | null 95th | CI > null | p Holm |
+|---|---|---|---|---|---|---|---|---|
+| - | P1_emb_lay_lambda0 | logreg | 712 (104) | 0.907 [0.881, 0.934] | 0.987 [0.964, 1.000] | - | - | <1e-16 |
+| - | P2_emb_first_second_lambda0 | logreg | 1024 (104) | 0.979 [0.968, 0.988] | 1.000 [1.000, 1.000] | - | - | <1e-16 |
+| - | P2_model_fall_score_first_second_lambda0 | cnn | 1024 (104) | 0.948 [0.924, 0.967] | 0.994 [0.984, 1.000] | - | - | <1e-16 |
+| - | P1_emb_lay_lambda0.3 | logreg | 712 (104) | 0.862 [0.828, 0.894] | 0.970 [0.940, 0.992] | - | - | <1e-16 |
+| - | P2_emb_first_second_lambda0.3 | logreg | 1024 (104) | 0.975 [0.963, 0.986] | 1.000 [0.997, 1.000] | - | - | <1e-16 |
+| - | P2_model_fall_score_first_second_lambda0.3 | cnn | 1024 (104) | 0.954 [0.932, 0.972] | 0.995 [0.986, 1.000] | - | - | <1e-16 |
+| - | P1_emb_lay_lambda1 | logreg | 712 (104) | 0.881 [0.851, 0.910] | 0.981 [0.947, 1.000] | - | - | <1e-16 |
+| - | P2_emb_first_second_lambda1 | logreg | 1024 (104) | 0.975 [0.963, 0.985] | 1.000 [0.997, 1.000] | - | - | <1e-16 |
+| - | P2_model_fall_score_first_second_lambda1 | cnn | 1024 (104) | 0.953 [0.930, 0.970] | 0.994 [0.985, 1.000] | - | - | <1e-16 |
+| - | P1_emb_lay_lambda3 | logreg | 712 (104) | 0.889 [0.857, 0.919] | 0.973 [0.933, 1.000] | - | - | <1e-16 |
+| - | P2_emb_first_second_lambda3 | logreg | 1024 (104) | 0.971 [0.957, 0.983] | 0.999 [0.996, 1.000] | - | - | <1e-16 |
+| - | P2_model_fall_score_first_second_lambda3 | cnn | 1024 (104) | 0.951 [0.927, 0.969] | 0.994 [0.982, 1.000] | - | - | <1e-16 |
+
+## Mitigation (gradient reversal on lay): change in probe AUC vs lambda = 0
+
+Paired subject bootstrap on the same segments/recordings; probe scores averaged over training seeds.
+
+| Probe | lambda | n | Delta AUC [95% CI] | p Holm |
+|---|---|---|---|---|
+| P1_emb_lay | 0.3 | 712 | -0.045 [-0.069, -0.021] | 0.009 |
+| P1_emb_lay | 1 | 712 | -0.027 [-0.047, -0.006] | 0.11 |
+| P1_emb_lay | 3 | 712 | -0.019 [-0.039, +0.001] | 0.34 |
+| P2_emb_first_second | 0.3 | 1024 | -0.003 [-0.007, -0.000] | 0.16 |
+| P2_emb_first_second | 1 | 1024 | -0.003 [-0.008, +0.000] | 0.34 |
+| P2_emb_first_second | 3 | 1024 | -0.007 [-0.013, -0.002] | 0.024 |
+| P2_model_fall_score_first_second | 0.3 | 1024 | +0.006 [-0.001, +0.015] | 0.34 |
+| P2_model_fall_score_first_second | 1 | 1024 | +0.005 [-0.003, +0.014] | 0.58 |
+| P2_model_fall_score_first_second | 3 | 1024 | +0.003 [-0.004, +0.011] | 0.58 |
+
+Task metrics (mean ± sd over folds x seeds):
+
+| lambda | win_acc | win_macro_f1 | seg_acc | seg_fall_auc | adv_train_acc_lay |
+|---|---|---|---|---|---|
+| 0 | 0.9180 ± 0.0119 | 0.8586 ± 0.0198 | 0.9632 ± 0.0080 | 0.9993 ± 0.0013 | 0.8770 ± 0.0088 |
+| 0.3 | 0.9189 ± 0.0135 | 0.8619 ± 0.0226 | 0.9644 ± 0.0100 | 0.9994 ± 0.0010 | 0.5116 ± 0.0403 |
+| 1 | 0.9179 ± 0.0152 | 0.8608 ± 0.0217 | 0.9632 ± 0.0111 | 0.9994 ± 0.0010 | 0.4929 ± 0.0401 |
+| 3 | 0.9208 ± 0.0153 | 0.8625 ± 0.0232 | 0.9663 ± 0.0115 | 0.9993 ± 0.0014 | 0.4757 ± 0.0411 |

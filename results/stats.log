@@ -89,6 +89,18 @@ pose         PTZ  Q_Yolo_conf_lay_cohort                   logreg AUC 0.900 [0.8
 pose         PTZ  Q_Yolo_conf_lay_cohort                   rf     AUC 0.877 [0.847, 0.906]
 pose         PTZ  Q_Yolo_conf_all_fall                     logreg AUC 0.966 [0.958, 0.974]
 pose         PTZ  Q_Yolo_conf_all_fall                     rf     AUC 0.988 [0.984, 0.992]
+mitigation        P1_emb_lay_lambda0                       logreg AUC 0.907 [0.881, 0.934]
+mitigation        P2_emb_first_second_lambda0              logreg AUC 0.979 [0.968, 0.988]
+mitigation        P2_model_fall_score_first_second_lambda0 cnn    AUC 0.948 [0.924, 0.967]
+mitigation        P1_emb_lay_lambda0.3                     logreg AUC 0.862 [0.828, 0.894]
+mitigation        P2_emb_first_second_lambda0.3            logreg AUC 0.975 [0.963, 0.986]
+mitigation        P2_model_fall_score_first_second_lambda0.3 cnn    AUC 0.954 [0.932, 0.972]
+mitigation        P1_emb_lay_lambda1                       logreg AUC 0.881 [0.851, 0.910]
+mitigation        P2_emb_first_second_lambda1              logreg AUC 0.975 [0.963, 0.985]
+mitigation        P2_model_fall_score_first_second_lambda1 cnn    AUC 0.953 [0.930, 0.970]
+mitigation        P1_emb_lay_lambda3                       logreg AUC 0.889 [0.857, 0.919]
+mitigation        P2_emb_first_second_lambda3              logreg AUC 0.971 [0.957, 0.983]
+mitigation        P2_model_fall_score_first_second_lambda3 cnn    AUC 0.951 [0.927, 0.969]
 # Statistics
 
 Subject-level bootstrap, B = 2000, 95% percentile intervals. p = one-sided Wald p for AUC > 0.5 (subject-bootstrap SE),
