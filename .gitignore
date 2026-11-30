@@ -8,3 +8,4 @@ __pycache__/
 .env
 results/probes/*.npz
 results/mitigation/*.npz
+results/external/*.npz
