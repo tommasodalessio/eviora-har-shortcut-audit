@@ -9,7 +9,7 @@ REF same classifier, full features, fall vs non-fall: the ceiling the shortcuts 
 
 Chance level for P1 is estimated by shuffling cohort labels at the SUBJECT level (N_PERM times).
 
-    cd ~/eviora-har/eviora-shortcuts && PYTHONPATH=src python3 scripts/probe_imu.py
+    PYTHONPATH=src python3 scripts/probe_imu.py
 """
 import os
 from pathlib import Path

@@ -14,7 +14,7 @@ Recording / segment score = max window probability.
 Ceiling labels: in a SisFall fall recording only the windows within 1 s of the peak |acc| are "fall"
 (the rest of that recording is not used for training); all ADL windows are "non-fall".
 
-    cd ~/eviora-har/eviora-shortcuts
+    cd <repo root>
     PYTHONPATH=src python3 -u scripts/external_sisfall.py --sisfall ~/eviora-har/data/sisfall > results/external_sisfall.log 2>&1 &
 Outputs: results/external/{sisfall_recordings.csv, eviora_segments.csv, summary.csv, report.md}
 """

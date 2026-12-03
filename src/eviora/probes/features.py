@@ -3,7 +3,7 @@ import numpy as np
 
 from eviora.io import load_imu
 
-ACC_CLIP = 2.14  # observed clipping level of the accelerometer (see notes/initial_audit.md, Section 5)
+ACC_CLIP = 2.14  # observed clipping level of the accelerometer (see notes/notes.md, Section 5)
 
 
 def imu_stats(x: np.ndarray) -> np.ndarray:

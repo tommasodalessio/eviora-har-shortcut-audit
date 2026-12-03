@@ -3,7 +3,7 @@
 # Checks the released data against the paper (Wibowo et al., Data in Brief 69, 2026, 113285)
 # before any modelling. Run from the repo root:
 #
-# EVIORA_ROOT=~/eviora-har/data/extracted python3 notebooks/initial_audit.py
+# EVIORA_ROOT=~/eviora-har/data/extracted python3 notebooks/audit.py
 #
 # Every table is also saved as CSV in results/audit/.
 #

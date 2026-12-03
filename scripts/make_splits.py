@@ -1,6 +1,6 @@
 """Write the subject-level 5-fold split to splits/subject_5fold_seed0.csv and print a leakage report.
 
-    cd ~/eviora-har/eviora-shortcuts && PYTHONPATH=src python3 scripts/make_splits.py
+    PYTHONPATH=src python3 scripts/make_splits.py
 """
 from pathlib import Path
 

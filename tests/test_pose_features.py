@@ -1,6 +1,6 @@
 """Unit tests for the pose feature code (synthetic data, no dataset needed).
 
-    cd ~/eviora-har/eviora-shortcuts && PYTHONPATH=src python3 tests/test_pose_features.py
+    PYTHONPATH=src python3 tests/test_pose_features.py
 """
 import numpy as np
 import pandas as pd

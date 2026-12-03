@@ -1,4 +1,4 @@
-"""Leakage tests. Run on the real data with:  cd ~/eviora-har/eviora-shortcuts && PYTHONPATH=src python3 tests/test_splits.py
+"""Leakage tests. Run on the real data with:  PYTHONPATH=src python3 tests/test_splits.py
 (works with pytest too, if installed)."""
 from pathlib import Path
 

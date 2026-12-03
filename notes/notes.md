@@ -1,6 +1,6 @@
 # Initial data audit – EVIORA-HAR
 
-- **Scripts:** `notebooks/initial_audit.py` (main audit), `scripts/check_table5.py` (Table 5 discrepancy).
+- **Scripts:** `notebooks/audit.py` (main audit), `scripts/check_table5.py` (Table 5 discrepancy).
 - **Outputs:** `results/audit/*.csv`
 - **Sources:** Wibowo, Fatichah & Suciati, *Data in Brief* 69 (2026) 113285; Zenodo record 22239523 (metadata CSVs, `Participant-data.csv`, `Table9-experiment/`).
 - **Scope:** check that the released data match the paper, and look for anything other than the activity itself that separates the two cohorts (candidate shortcuts). This is done before any modelling.

@@ -10,7 +10,7 @@ constant 'seg00' right after the subject id turns the group into the subject. Th
 Both variants use the same partition: test = subjects of fold TEST_FOLD in splits/subject_5fold_seed0.csv,
 train = everyone else. Table 9 reports the 5-fold CV inside train, which is what we compare.
 
-    cd ~/eviora-har/eviora-shortcuts && PYTHONPATH=src python3 scripts/build_table9_windows.py
+    PYTHONPATH=src python3 scripts/build_table9_windows.py
 """
 import shutil
 from collections import Counter

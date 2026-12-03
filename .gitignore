@@ -9,3 +9,6 @@ __pycache__/
 results/probes/*.npz
 results/mitigation/*.npz
 results/external/*.npz
+.pytest_cache/
+*.egg-info/
+.venv/

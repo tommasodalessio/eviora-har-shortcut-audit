@@ -21,7 +21,7 @@ Evaluation, subject-level 5-fold CV (splits/subject_5fold_seed0.csv), for each l
 Out-of-fold probe predictions go to results/probes/oof/mitigation.csv.gz, read by stats_report.py
 (CIs, and paired before/after comparisons against lambda = 0).
 
-    cd ~/eviora-har/eviora-shortcuts
+    cd <repo root>
     PYTHONPATH=src nohup python3 -u scripts/mitigate_grl.py > results/mitigation.log 2>&1 &
     options: --lambdas 0 0.1 0.3 1 --seeds 0 1 2 --epochs 30 --quick (1 seed, 2 lambdas, 5 epochs)
 """

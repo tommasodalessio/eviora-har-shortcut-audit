@@ -1,6 +1,6 @@
 """Unit tests for eviora.eval.stats (synthetic data, no dataset needed).
 
-    cd ~/eviora-har/eviora-shortcuts && PYTHONPATH=src python3 tests/test_stats.py
+    PYTHONPATH=src python3 tests/test_stats.py
 """
 import numpy as np
 

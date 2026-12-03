@@ -14,7 +14,7 @@ Q_conf   YOLO detector confidence only (quality, not missingness), cohort on `la
 
 Chance level: cohort labels shuffled across SUBJECTS (--n-perm times), same folds.
 
-    cd ~/eviora-har/eviora-shortcuts
+    cd <repo root>
     PYTHONPATH=src python3 scripts/probe_pose.py --inspect          # 5 s: print the detected CSV layout
     PYTHONPATH=src nohup python3 -u scripts/probe_pose.py > results/probe_pose.log 2>&1 &
 

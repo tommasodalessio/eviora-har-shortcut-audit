@@ -11,7 +11,7 @@ Signatures used (ADL cohort, trimmed segments, per node):
   walk_period   dominant period of |acc| while walking (s): ankle/thigh ~1 stride, trunk ~1 step (half)
 Also greps README/doc files in EVIORA_ROOT for a written mapping.
 
-    cd ~/eviora-har/eviora-shortcuts && PYTHONPATH=src python3 scripts/identify_imu_nodes.py
+    PYTHONPATH=src python3 scripts/identify_imu_nodes.py
 """
 import re
 

@@ -1,8 +1,7 @@
 numpy
 pandas
+scipy
 scikit-learn
+joblib
 torch
 matplotlib
-scipy
-pyyaml
-tqdm

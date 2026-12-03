@@ -13,7 +13,7 @@ Probe p-value = one-sided Wald p for AUC > 0.5 with the subject-bootstrap standa
 above the 95th percentile of the permutation null (the empirical chance level, ~0.55).
 For the P2 bin-matched probes (10 subsampling seeds) the CI is computed on seed 0.
 
-    cd ~/eviora-har/eviora-shortcuts && PYTHONPATH=src python3 scripts/stats_report.py [--B 2000]
+    PYTHONPATH=src python3 scripts/stats_report.py [--B 2000]
 """
 import argparse
 import json

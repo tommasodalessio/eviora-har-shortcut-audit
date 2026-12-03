@@ -1,7 +1,7 @@
 """Data loading for EVIORA-HAR.
 
 All paths are relative to EVIORA_ROOT (the 'extracted' folder). The metadata CSV,
-filtered to exclusion_status == "included", is the canonical index (see notes/audit_week1.md).
+filtered to exclusion_status == "included", is the canonical index (see notes/notes.md).
 """
 import os
 import re

@@ -9,7 +9,7 @@
     imu_examples      acceleration magnitude of the five IMUs for a fall, a lay (each cohort) and a walk
     missing_keypoints MediaPipe missing share per keypoint on `lay`, per cohort (uses results/probes/pose_FV.npz)
 
-    cd ~/eviora-har/eviora-shortcuts && PYTHONPATH=src python3 scripts/make_figures.py          # all
+    PYTHONPATH=src python3 scripts/make_figures.py          # all
     PYTHONPATH=src python3 scripts/make_figures.py --only confound_map leakage probes_forest       # no data needed
 Frames are read with OpenCV if available, else with the ffmpeg command line.
 """

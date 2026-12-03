@@ -10,7 +10,7 @@ Checks printed first: motion in the first second vs the rest, per group, to conf
 Variants: all features / no orientation / gyro only; plus the same on the quietest half.
 Chance: labels shuffled across subjects (N_PERM times), same folds.
 
-    cd ~/eviora-har/eviora-shortcuts && PYTHONPATH=src python3 scripts/probe_p2_preonset.py
+    PYTHONPATH=src python3 scripts/probe_p2_preonset.py
 """
 import os
 from pathlib import Path

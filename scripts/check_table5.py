@@ -1,7 +1,7 @@
 """Why do our trimmed Table 5 counts differ from the paper (IMU&PTZ 3701 vs 3705; all four 3400 vs 3489)?
 Tests several ways of counting and prints which one reproduces the paper.
 
-    cd ~/eviora-har/eviora-shortcuts && PYTHONPATH=src python3 scripts/check_table5.py
+    PYTHONPATH=src python3 scripts/check_table5.py
 """
 import pandas as pd
 
